@@ -1,0 +1,23 @@
+{
+  "name": "base-setup",
+  "description": "Base NestJS enhancements: ConfigModule, Throttler, Validation, CORS, Helmet, API Versioning",
+  "dependencies": {
+    "@nestjs/config": "^3.3.0",
+    "@nestjs/throttler": "^6.5.0",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.1",
+    "helmet": "^8.0.0"
+  },
+  "devDependencies": {},
+  "requires": [],
+  "conflicts": [],
+  "envVars": {
+    "PORT": "3000",
+    "NODE_ENV": "development",
+    "APP_NAME": "NestJS API",
+    "APP_URL": "http://localhost:3000",
+    "API_PREFIX": "api",
+    "API_VERSION": "1",
+    "CORS_ORIGINS": ""
+  }
+}

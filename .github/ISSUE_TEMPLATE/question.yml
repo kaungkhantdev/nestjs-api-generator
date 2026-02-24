@@ -1,0 +1,84 @@
+name: ❓ Question
+description: Ask a question about the project
+title: "[Question]: "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Have a question? We're here to help!
+
+        **Note:** For general NestJS questions, please use the [NestJS Discord](https://discord.gg/nestjs) or [Stack Overflow](https://stackoverflow.com/questions/tagged/nestjs).
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Question Category
+      description: What is your question about?
+      options:
+        - Getting Started
+        - Generator Usage
+        - Feature Configuration
+        - Adding Custom Features
+        - Best Practices
+        - Troubleshooting
+        - Architecture/Design
+        - Contributing
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: question
+    attributes:
+      label: Your Question
+      description: What would you like to know?
+      placeholder: How do I...
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Provide any relevant context or what you've tried so far
+      placeholder: |
+        I'm trying to...
+        I've looked at...
+        I've tried...
+
+  - type: textarea
+    id: code
+    attributes:
+      label: Relevant Code (if applicable)
+      description: Share any relevant code snippets
+      render: typescript
+      placeholder: |
+        // Your code here
+        @Module({
+          // ...
+        })
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment (if relevant)
+      description: Your setup information
+      value: |
+        - Node.js version:
+        - Package version:
+        - Selected features:
+      render: markdown
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      description: Before asking
+      options:
+        - label: I have checked the documentation
+          required: true
+        - label: I have searched for similar questions
+          required: true
+        - label: This is not a bug report (use Bug Report template for bugs)
+          required: true

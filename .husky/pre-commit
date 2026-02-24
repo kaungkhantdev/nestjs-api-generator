@@ -1,0 +1,2 @@
+# Validate features before commit
+npm run lint:features

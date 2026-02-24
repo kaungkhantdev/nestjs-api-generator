@@ -1,0 +1,28 @@
+{
+  "name": "s3",
+  "description": "AWS S3 storage with local fallback support",
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.983.0",
+    "@aws-sdk/s3-request-presigner": "^3.984.0"
+  },
+  "devDependencies": {
+    "@types/multer": "^2.0.0"
+  },
+  "requires": [],
+  "conflicts": [],
+  "envVars": {
+    "STORAGE_PROVIDER": "s3",
+    "MAX_FILE_SIZE_MB": "10",
+    "AWS_REGION": "us-east-1",
+    "AWS_S3_KEY_ID": "your-access-key-id",
+    "AWS_SECRET_S3_KEY": "your-secret-access-key",
+    "AWS_S3_BUCKET": "your-bucket-name",
+    "LOCAL_STORAGE_PATH": "./uploads"
+  },
+  "imports": {
+    "app.module.ts": {
+      "add": "import { StorageModule } from './shared/storage/storage.module';",
+      "module": "StorageModule"
+    }
+  }
+}

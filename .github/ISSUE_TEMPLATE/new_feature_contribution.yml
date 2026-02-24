@@ -1,0 +1,189 @@
+name: 🎯 New Feature Module Contribution
+description: Propose a new feature module to add to the starter (Redis, GraphQL, etc.)
+title: "[New Feature]: "
+labels: ["new-feature", "enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Want to contribute a new feature module? Awesome! 🎉
+
+        This template is for proposing **new feature modules** like Redis, GraphQL, Stripe, etc.
+        For enhancements to existing features, use the "Feature Request" template.
+
+  - type: input
+    id: feature-name
+    attributes:
+      label: Feature Name
+      description: What should this feature be called?
+      placeholder: redis-cache, graphql, stripe-payments, etc.
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Feature Description
+      description: What does this feature do?
+      placeholder: Adds Redis caching support with ioredis integration...
+    validations:
+      required: true
+
+  - type: textarea
+    id: use-cases
+    attributes:
+      label: Use Cases
+      description: What problems does this feature solve? When would developers use it?
+      placeholder: |
+        - Session storage
+        - Caching API responses
+        - Rate limiting with Redis
+    validations:
+      required: true
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: What npm packages will this feature require?
+      placeholder: |
+        - ioredis: ^5.3.2
+        - @nestjs/cache-manager: ^2.2.0
+    validations:
+      required: true
+
+  - type: textarea
+    id: required-features
+    attributes:
+      label: Required Features
+      description: Does this feature depend on other features (base-setup, prisma, etc.)?
+      placeholder: |
+        - base-setup (always required)
+        - prisma (optional, for session storage)
+
+  - type: textarea
+    id: env-vars
+    attributes:
+      label: Environment Variables
+      description: What environment variables will be needed?
+      placeholder: |
+        REDIS_HOST=localhost
+        REDIS_PORT=6379
+        REDIS_PASSWORD=
+    validations:
+      required: true
+
+  - type: textarea
+    id: configuration
+    attributes:
+      label: Configuration Example
+      description: Show example configuration code
+      render: typescript
+      placeholder: |
+        // redis.config.ts
+        export default () => ({
+          redis: {
+            host: process.env.REDIS_HOST || 'localhost',
+            port: parseInt(process.env.REDIS_PORT || '6379', 10),
+          },
+        });
+
+  - type: textarea
+    id: module
+    attributes:
+      label: Module Example
+      description: Show how the module would be structured
+      render: typescript
+      placeholder: |
+        @Global()
+        @Module({
+          imports: [
+            CacheModule.registerAsync({
+              // ... redis configuration
+            }),
+          ],
+          exports: [CacheModule],
+        })
+        export class RedisModule {}
+
+  - type: textarea
+    id: usage
+    attributes:
+      label: Usage Example
+      description: How would developers use this feature?
+      render: typescript
+      placeholder: |
+        @Injectable()
+        export class UserService {
+          constructor(@Inject(CACHE_MANAGER) private cache: Cache) {}
+
+          async getUser(id: string) {
+            const cached = await this.cache.get(`user:${id}`);
+            if (cached) return cached;
+            // ... fetch and cache
+          }
+        }
+
+  - type: dropdown
+    id: complexity
+    attributes:
+      label: Implementation Complexity
+      description: How complex is this feature to implement?
+      options:
+        - Simple (1-2 files, basic setup)
+        - Medium (Multiple files, some configuration)
+        - Complex (Advanced setup, multiple integrations)
+    validations:
+      required: true
+
+  - type: textarea
+    id: similar
+    attributes:
+      label: Similar Implementations
+      description: Links to similar implementations or examples
+      placeholder: |
+        - https://docs.nestjs.com/techniques/caching
+        - https://github.com/example/redis-nestjs
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Contribution Checklist
+      description: What are you willing to contribute?
+      options:
+        - label: I will implement this feature
+          required: false
+        - label: I will write tests for this feature
+          required: false
+        - label: I will write documentation
+          required: false
+        - label: I will provide usage examples
+          required: false
+
+  - type: textarea
+    id: timeline
+    attributes:
+      label: Timeline (if contributing)
+      description: When can you have this ready?
+      placeholder: Can submit PR within 2 weeks...
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional Context
+      description: Anything else we should know?
+      placeholder: This feature is commonly requested...
+
+  - type: checkboxes
+    id: final-checklist
+    attributes:
+      label: Final Checklist
+      options:
+        - label: I have searched for similar feature proposals
+          required: true
+        - label: I have checked that this feature doesn't already exist
+          required: true
+        - label: I have read the [Feature Development Guide](https://github.com/kaungkhantdev/nestjs-api-generator/blob/main/FEATURE_DEVELOPMENT.md)
+          required: true
+        - label: This feature would benefit the community
+          required: false

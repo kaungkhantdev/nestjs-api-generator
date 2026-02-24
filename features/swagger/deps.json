@@ -1,0 +1,11 @@
+{
+  "name": "swagger",
+  "description": "Swagger/OpenAPI documentation",
+  "dependencies": {
+    "@nestjs/swagger": "^11.2.3"
+  },
+  "devDependencies": {},
+  "requires": [],
+  "conflicts": [],
+  "envVars": {}
+}

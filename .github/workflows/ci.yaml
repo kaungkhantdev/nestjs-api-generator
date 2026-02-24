@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches:
+      - main
+      - develop
+  push:
+    branches:
+      - main
+      - develop
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint & Format Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run format check
+        run: npm run lint
+
+  test-generator:
+    name: Test Generator
+    runs-on: ubuntu-latest
+    needs: lint
+
+    strategy:
+      matrix:
+        features:
+          - name: "all-features"
+            args: "--yes"
+          - name: "prisma-only"
+            selection: "prisma"
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install generator dependencies
+        run: |
+          cd packages/create-nestjs-api
+          npm ci
+
+      - name: Generate project - ${{ matrix.features.name }}
+        run: |
+          node packages/create-nestjs-api/bin/create-nestjs-api.js test-app-${{ matrix.features.name }} ${{ matrix.features.args }}
+
+      - name: Verify build
+        run: |
+          cd test-app-${{ matrix.features.name }}
+          npm run build
+
+      - name: Upload build artifacts
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-output-${{ matrix.features.name }}
+          path: test-app-${{ matrix.features.name }}/dist

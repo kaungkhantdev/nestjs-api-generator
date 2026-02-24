@@ -1,0 +1,31 @@
+{
+  "name": "auth",
+  "description": "JWT authentication with local and JWT strategies",
+  "dependencies": {
+    "@nestjs/jwt": "^11.0.2",
+    "@nestjs/passport": "^11.0.5",
+    "passport": "^0.7.0",
+    "passport-jwt": "^4.0.1",
+    "passport-local": "^1.0.0",
+    "bcrypt": "^6.0.0"
+  },
+  "devDependencies": {
+    "@types/passport-jwt": "^4.0.1",
+    "@types/passport-local": "^1.0.38",
+    "@types/bcrypt": "^6.0.0"
+  },
+  "requires": ["users", "prisma"],
+  "conflicts": [],
+  "envVars": {
+    "JWT_SECRET": "your-super-secret-jwt-key-change-this",
+    "JWT_ACCESS_TOKEN_EXPIRES_IN": "15m",
+    "JWT_REFRESH_SECRET": "your-super-secret-refresh-jwt-key-change-this",
+    "JWT_REFRESH_TOKEN_EXPIRES_IN": "7d"
+  },
+  "imports": {
+    "app.module.ts": {
+      "add": "import { AuthModule } from './modules/auth/auth.module';",
+      "module": "AuthModule"
+    }
+  }
+}

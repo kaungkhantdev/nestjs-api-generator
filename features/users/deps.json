@@ -1,0 +1,15 @@
+{
+  "name": "users",
+  "description": "User management module with CRUD operations",
+  "dependencies": {},
+  "devDependencies": {},
+  "requires": ["prisma"],
+  "conflicts": [],
+  "envVars": {},
+  "imports": {
+    "app.module.ts": {
+      "add": "import { UsersModule } from './modules/users/users.module';",
+      "module": "UsersModule"
+    }
+  }
+}

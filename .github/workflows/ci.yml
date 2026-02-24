@@ -1,0 +1,123 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop, generator]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  validate:
+    name: Validate Features
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate features structure
+        run: npm run validate
+
+      - name: Check code formatting
+        run: npm run lint
+
+  test-features:
+    name: Test Feature - ${{ matrix.feature }}
+    runs-on: ubuntu-latest
+    needs: validate
+
+    strategy:
+      fail-fast: false
+      matrix:
+        feature:
+          - base-setup
+          - prisma
+          - users
+          - auth
+          - swagger
+          - s3
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Test feature
+        run: npm run test:feature ${{ matrix.feature }}
+        timeout-minutes: 10
+
+  test-combinations:
+    name: Test Feature Combinations
+    runs-on: ubuntu-latest
+    needs: test-features
+
+    strategy:
+      fail-fast: false
+      matrix:
+        combination:
+          - 'base-setup,prisma'
+          - 'base-setup,prisma,users'
+          - 'base-setup,prisma,users,auth'
+          - 'base-setup,swagger'
+          - 'base-setup,s3'
+          - 'base-setup,prisma,users,auth,swagger,s3'
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Test combination
+        run: npm run test:feature ${{ matrix.combination }}
+        timeout-minutes: 15
+
+  test-generator:
+    name: Test Generator
+    runs-on: ubuntu-latest
+    needs: validate
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Test generator with default options
+        run: |
+          cd /tmp
+          node $GITHUB_WORKSPACE/packages/create-nestjs-api/bin/create-nestjs-api.js test-project --yes
+          cd test-project
+          npm run build
+        timeout-minutes: 15

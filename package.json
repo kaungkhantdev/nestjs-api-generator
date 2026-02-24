@@ -1,0 +1,48 @@
+{
+  "name": "nestjs-api-generator",
+  "version": "1.0.0",
+  "description": "Flexible NestJS API template generator - pick only the features you need",
+  "author": "Kaung Khant Zaw <kaungkhantzaw.dev@gmail.com>",
+  "private": false,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kaungkhantdev/nestjs-api-generator.git"
+  },
+  "keywords": [
+    "nestjs",
+    "api",
+    "template",
+    "generator",
+    "starter",
+    "boilerplate",
+    "typescript",
+    "prisma",
+    "jwt",
+    "authentication",
+    "swagger"
+  ],
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "prepare": "husky",
+    "create:feature": "node scripts/create-feature.js",
+    "test:generator": "node packages/create-nestjs-api/bin/create-nestjs-api.js",
+    "validate": "node scripts/validate-features.js",
+    "test:feature": "node scripts/test-feature.js",
+    "test:all": "node scripts/test-feature.js --all",
+    "test": "npm run validate",
+    "format": "prettier --write \"**/*.{ts,json,md}\"",
+    "lint": "prettier --check \"**/*.{ts,json,md}\"",
+    "lint:features": "npm run validate && npm run lint"
+  },
+  "devDependencies": {
+    "prettier": "^3.4.2",
+    "chalk": "^4.1.2",
+    "fs-extra": "^11.2.0",
+    "husky": "^9.0.11",
+    "@commitlint/cli": "^19.0.3",
+    "@commitlint/config-conventional": "^19.0.3"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "prisma",
+  "description": "Prisma ORM with PostgreSQL support",
+  "dependencies": {
+    "@prisma/adapter-pg": "^7.1.0",
+    "@prisma/client": "^7.1.0",
+    "pg": "^8.16.3"
+  },
+  "devDependencies": {
+    "prisma": "^7.1.0"
+  },
+  "requires": [],
+  "conflicts": [],
+  "scripts": {
+    "prisma:generate": "prisma generate",
+    "prisma:migrate:dev": "prisma migrate dev",
+    "prisma:migrate:deploy": "prisma migrate deploy",
+    "prisma:studio": "prisma studio",
+    "prisma:format": "prisma format",
+    "prisma:validate": "prisma validate",
+    "prisma:migrate:reset": "prisma migrate reset"
+  },
+  "hooks": {
+    "postInstall": "npm run prisma:generate"
+  },
+  "envVars": {
+    "DATABASE_URL": "postgresql://user:password@localhost:5432/nestjs_starter?schema=public"
+  },
+  "imports": {
+    "app.module.ts": {
+      "add": "import { DatabaseModule } from './database/database.module';",
+      "module": "DatabaseModule"
+    }
+  }
+}
