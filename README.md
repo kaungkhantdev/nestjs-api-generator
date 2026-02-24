@@ -6,7 +6,7 @@
 
 > **Flexible NestJS API template generator** - Pick only the features you need, powered by the latest NestJS.
 
-## ✨ Features 
+## ✨ Features
 
 🎯 **Modular Architecture** - Choose exactly what you need
 ⚡ **Always Latest** - Uses `nest new` to generate the freshest NestJS project
